@@ -1,0 +1,8 @@
+{
+  "name": "NEXTGEN AI",
+  "description": "Your Universe of Artificial Intelligence — a unified multi-provider AI model hub for streaming chat, productivity tools, multimodal studio, maps explorer, 3D arena, and vision understanding.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

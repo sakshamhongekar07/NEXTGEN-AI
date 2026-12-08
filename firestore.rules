@@ -1,0 +1,451 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Default deny safety net
+    // ===============================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function validOptionalString(data, key, maxLen) {
+      return !(key in data) || data[key] == null || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function validOptionalBool(data, key) {
+      return !(key in data) || data[key] == null || data[key] is bool;
+    }
+
+    function isValidTheme(theme) {
+      return theme in [
+        'midnight-aurora',
+        'cyberpunk',
+        'obsidian',
+        'emerald-galaxy',
+        'crystal',
+        'sunset',
+        'arctic',
+        'lavender-dream',
+        'midnight',
+        'aurora',
+        'pure-light',
+        'lavender-light'
+      ];
+    }
+
+    function isValidProvider(provider) {
+      return provider in ['gemini', 'openrouter'];
+    }
+
+    function isValidRole(role) {
+      return role in ['user', 'assistant', 'system'];
+    }
+
+    function isValidMemoryCategory(category) {
+      return category in ['preference', 'project', 'workflow', 'context', 'note'];
+    }
+
+    function isValidCustomInstructions(ci) {
+      return ci is map &&
+        ci.keys().hasOnly(['responseStyle', 'preferredLanguage', 'detailLevel', 'codingPreferences', 'additionalContext']) &&
+        validOptionalString(ci, 'responseStyle', 600) &&
+        validOptionalString(ci, 'preferredLanguage', 80) &&
+        (!('detailLevel' in ci) || ci.detailLevel in ['concise', 'balanced', 'detailed']) &&
+        validOptionalString(ci, 'codingPreferences', 600) &&
+        validOptionalString(ci, 'additionalContext', 1200);
+    }
+
+    function isValidPersonalization(p) {
+      return p is map &&
+        p.keys().hasOnly(['memoryEnabled', 'autoSuggestMemory']) &&
+        validOptionalBool(p, 'memoryEnabled') &&
+        validOptionalBool(p, 'autoSuggestMemory');
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'theme', 'defaultProvider', 'defaultModelId', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'photoURL',
+          'theme',
+          'defaultProvider',
+          'defaultModelId',
+          'customInstructions',
+          'personalization',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == userId &&
+        validOptionalString(data, 'displayName', 120) &&
+        validOptionalString(data, 'email', 240) &&
+        validOptionalString(data, 'photoURL', 1000) &&
+        data.theme is string && isValidTheme(data.theme) &&
+        data.defaultProvider is string && isValidProvider(data.defaultProvider) &&
+        data.defaultModelId is string && data.defaultModelId.size() >= 1 && data.defaultModelId.size() <= 160 &&
+        (!('customInstructions' in data) || data.customInstructions == null || isValidCustomInstructions(data.customInstructions)) &&
+        (!('personalization' in data) || data.personalization == null || isValidPersonalization(data.personalization)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidConversation(data, userId, conversationId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'provider', 'modelId', 'messageCount', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'title',
+          'provider',
+          'modelId',
+          'toolId',
+          'rolePreset',
+          'personaId',
+          'forkedFromId',
+          'forkedFromTitle',
+          'pinned',
+          'projectId',
+          'autoTitled',
+          'messageCount',
+          'lastMessagePreview',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string && data.id == conversationId &&
+        data.ownerId is string && data.ownerId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.provider is string && isValidProvider(data.provider) &&
+        data.modelId is string && data.modelId.size() >= 1 && data.modelId.size() <= 160 &&
+        validOptionalString(data, 'toolId', 64) &&
+        validOptionalString(data, 'rolePreset', 32) &&
+        validOptionalString(data, 'personaId', 128) &&
+        validOptionalString(data, 'forkedFromId', 128) &&
+        validOptionalString(data, 'forkedFromTitle', 160) &&
+        validOptionalBool(data, 'pinned') &&
+        validOptionalString(data, 'projectId', 128) &&
+        validOptionalBool(data, 'autoTitled') &&
+        data.messageCount is int && data.messageCount >= 0 && data.messageCount <= 5000 &&
+        validOptionalString(data, 'lastMessagePreview', 400) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidChatMessage(data, userId, conversationId, messageId) {
+      return data.keys().hasAll(['id', 'ownerId', 'conversationId', 'role', 'content', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'conversationId',
+          'role',
+          'content',
+          'provider',
+          'modelId',
+          'resolvedModelId',
+          'toolId',
+          'rolePreset',
+          'memoryUsed',
+          'memoryCount',
+          'feedback',
+          'pinned',
+          'attachments',
+          'groundingSources',
+          'searchQueries',
+          'error',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string && data.id == messageId &&
+        data.ownerId is string && data.ownerId == userId &&
+        data.conversationId is string && data.conversationId == conversationId &&
+        data.role is string && isValidRole(data.role) &&
+        data.content is string && data.content.size() <= 100000 &&
+        (!('provider' in data) || data.provider == null || (data.provider is string && isValidProvider(data.provider))) &&
+        validOptionalString(data, 'modelId', 160) &&
+        validOptionalString(data, 'resolvedModelId', 180) &&
+        validOptionalString(data, 'toolId', 64) &&
+        validOptionalString(data, 'rolePreset', 32) &&
+        validOptionalBool(data, 'memoryUsed') &&
+        (!('memoryCount' in data) || data.memoryCount == null || (data.memoryCount is int && data.memoryCount >= 0 && data.memoryCount <= 50)) &&
+        (!('feedback' in data) || data.feedback == null || data.feedback in ['up', 'down']) &&
+        validOptionalBool(data, 'pinned') &&
+        (!('attachments' in data) || data.attachments == null || (data.attachments is list && data.attachments.size() <= 10)) &&
+        (!('groundingSources' in data) || data.groundingSources == null || (data.groundingSources is list && data.groundingSources.size() <= 35)) &&
+        (!('searchQueries' in data) || data.searchQueries == null || (data.searchQueries is list && data.searchQueries.size() <= 12)) &&
+        validOptionalString(data, 'error', 1000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMemoryItem(data, userId, memoryId) {
+      return data.keys().hasAll(['id', 'ownerId', 'content', 'category', 'active', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerId', 'content', 'category', 'active', 'source', 'createdAt', 'updatedAt']) &&
+        data.id is string && data.id == memoryId &&
+        data.ownerId is string && data.ownerId == userId &&
+        data.content is string && data.content.size() >= 1 && data.content.size() <= 500 &&
+        data.category is string && isValidMemoryCategory(data.category) &&
+        data.active is bool &&
+        validOptionalString(data, 'source', 32) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProjectItem(data, userId, projectId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerId', 'name', 'description', 'instructions', 'color', 'createdAt', 'updatedAt']) &&
+        data.id is string && data.id == projectId &&
+        data.ownerId is string && data.ownerId == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        validOptionalString(data, 'description', 400) &&
+        validOptionalString(data, 'instructions', 2000) &&
+        validOptionalString(data, 'color', 32) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCanvasDocument(data, userId, documentId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'content', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerId', 'title', 'content', 'language', 'sourceMessageId', 'conversationId', 'projectId', 'createdAt', 'updatedAt']) &&
+        data.id is string && data.id == documentId &&
+        data.ownerId is string && data.ownerId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.content is string && data.content.size() <= 150000 &&
+        validOptionalString(data, 'language', 40) &&
+        validOptionalString(data, 'sourceMessageId', 128) &&
+        validOptionalString(data, 'conversationId', 128) &&
+        validOptionalString(data, 'projectId', 128) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCustomPersona(data, userId, personaId) {
+      return data.keys().hasAll(['id', 'ownerId', 'name', 'tagline', 'instructions', 'accentColor', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'name',
+          'tagline',
+          'instructions',
+          'preferredProvider',
+          'preferredModelId',
+          'accentColor',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string && data.id == personaId &&
+        data.ownerId is string && data.ownerId == userId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.tagline is string && data.tagline.size() <= 240 &&
+        data.instructions is string && data.instructions.size() <= 4000 &&
+        (!('preferredProvider' in data) || data.preferredProvider == null || (data.preferredProvider is string && isValidProvider(data.preferredProvider))) &&
+        validOptionalString(data, 'preferredModelId', 160) &&
+        data.accentColor is string && data.accentColor.size() >= 1 && data.accentColor.size() <= 32 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPromptSnippet(data, userId, snippetId) {
+      return data.keys().hasAll(['id', 'ownerId', 'slug', 'title', 'category', 'content', 'usageCount', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'slug',
+          'title',
+          'category',
+          'content',
+          'usageCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string && data.id == snippetId &&
+        data.ownerId is string && data.ownerId == userId &&
+        data.slug is string && data.slug.size() >= 1 && data.slug.size() <= 40 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.category is string && data.category.size() <= 64 &&
+        data.content is string && data.content.size() <= 8000 &&
+        data.usageCount is int && data.usageCount >= 0 && data.usageCount <= 100000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStudyCard(card) {
+      return card is map &&
+        card.keys().hasAll(['id', 'front', 'back', 'ease', 'intervalDays', 'repetitions', 'nextReviewAt']) &&
+        card.keys().hasOnly(['id', 'front', 'back', 'hint', 'choices', 'ease', 'intervalDays', 'repetitions', 'nextReviewAt', 'lastRating']) &&
+        card.id is string && card.id.size() >= 1 && card.id.size() <= 128 &&
+        card.front is string && card.front.size() >= 1 && card.front.size() <= 1000 &&
+        card.back is string && card.back.size() >= 1 && card.back.size() <= 2000 &&
+        validOptionalString(card, 'hint', 400) &&
+        (!('choices' in card) || card.choices == null || (card.choices is list && card.choices.size() <= 6)) &&
+        card.ease is number && card.ease >= 1.0 && card.ease <= 5.0 &&
+        card.intervalDays is int && card.intervalDays >= 0 && card.intervalDays <= 3650 &&
+        card.repetitions is int && card.repetitions >= 0 && card.repetitions <= 1000 &&
+        card.nextReviewAt is string && card.nextReviewAt.size() >= 1 && card.nextReviewAt.size() <= 64 &&
+        (!('lastRating' in card) || card.lastRating == null || card.lastRating in ['again', 'good', 'easy']);
+    }
+
+    function isValidStudyDeck(data, userId, deckId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'topic', 'cards', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'title',
+          'topic',
+          'sourceConversationId',
+          'cards',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string && data.id == deckId &&
+        data.ownerId is string && data.ownerId == userId &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.topic is string && data.topic.size() <= 160 &&
+        validOptionalString(data, 'sourceConversationId', 128) &&
+        data.cards is list && data.cards.size() <= 80 &&
+        (data.cards.size() == 0 || isValidStudyCard(data.cards[0])) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collections
+    // ===============================================================
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && isOwner(userId) && isValidUserProfile(incoming(), userId);
+      allow update: if isValidId(userId) && isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /conversations/{conversationId} {
+        allow get: if isValidId(userId) && isValidId(conversationId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(conversationId) && isOwner(userId) &&
+          isValidConversation(incoming(), userId, conversationId);
+        allow update: if isValidId(userId) && isValidId(conversationId) && isOwner(userId) &&
+          isValidConversation(incoming(), userId, conversationId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(userId) && isValidId(conversationId) && isOwner(userId);
+
+        match /messages/{messageId} {
+          allow get: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId) && isOwner(userId);
+          allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+          allow create: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId) && isOwner(userId) &&
+            isValidChatMessage(incoming(), userId, conversationId, messageId);
+          allow update: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId) && isOwner(userId) &&
+            isValidChatMessage(incoming(), userId, conversationId, messageId) &&
+            incoming().id == existing().id &&
+            incoming().ownerId == existing().ownerId &&
+            incoming().conversationId == existing().conversationId &&
+            incoming().createdAt == existing().createdAt;
+          allow delete: if isValidId(userId) && isValidId(conversationId) && isValidId(messageId) && isOwner(userId);
+        }
+      }
+
+      match /memories/{memoryId} {
+        allow get: if isValidId(userId) && isValidId(memoryId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(memoryId) && isOwner(userId) &&
+          isValidMemoryItem(incoming(), userId, memoryId);
+        allow update: if isValidId(userId) && isValidId(memoryId) && isOwner(userId) &&
+          isValidMemoryItem(incoming(), userId, memoryId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(userId) && isValidId(memoryId) && isOwner(userId);
+      }
+
+      match /projects/{projectId} {
+        allow get: if isValidId(userId) && isValidId(projectId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(projectId) && isOwner(userId) &&
+          isValidProjectItem(incoming(), userId, projectId);
+        allow update: if isValidId(userId) && isValidId(projectId) && isOwner(userId) &&
+          isValidProjectItem(incoming(), userId, projectId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(userId) && isValidId(projectId) && isOwner(userId);
+      }
+
+      match /documents/{documentId} {
+        allow get: if isValidId(userId) && isValidId(documentId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(documentId) && isOwner(userId) &&
+          isValidCanvasDocument(incoming(), userId, documentId);
+        allow update: if isValidId(userId) && isValidId(documentId) && isOwner(userId) &&
+          isValidCanvasDocument(incoming(), userId, documentId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(userId) && isValidId(documentId) && isOwner(userId);
+      }
+
+      match /personas/{personaId} {
+        allow get: if isValidId(userId) && isValidId(personaId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(personaId) && isOwner(userId) &&
+          isValidCustomPersona(incoming(), userId, personaId);
+        allow update: if isValidId(userId) && isValidId(personaId) && isOwner(userId) &&
+          isValidCustomPersona(incoming(), userId, personaId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(userId) && isValidId(personaId) && isOwner(userId);
+      }
+
+      match /snippets/{snippetId} {
+        allow get: if isValidId(userId) && isValidId(snippetId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(snippetId) && isOwner(userId) &&
+          isValidPromptSnippet(incoming(), userId, snippetId);
+        allow update: if isValidId(userId) && isValidId(snippetId) && isOwner(userId) &&
+          isValidPromptSnippet(incoming(), userId, snippetId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(userId) && isValidId(snippetId) && isOwner(userId);
+      }
+
+      match /decks/{deckId} {
+        allow get: if isValidId(userId) && isValidId(deckId) && isOwner(userId);
+        allow list: if isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId) && isValidId(deckId) && isOwner(userId) &&
+          isValidStudyDeck(incoming(), userId, deckId);
+        allow update: if isValidId(userId) && isValidId(deckId) && isOwner(userId) &&
+          isValidStudyDeck(incoming(), userId, deckId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt;
+        allow delete: if isValidId(userId) && isValidId(deckId) && isOwner(userId);
+      }
+    }
+  }
+}

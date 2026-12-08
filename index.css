@@ -1,0 +1,919 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   4 WCAG-AA VERIFIED THEMES (Midnight, Aurora, Sunrise, Light)
+   ============================================================ */
+
+:root,
+[data-theme="midnight"],
+[data-theme="midnight-aurora"],
+[data-theme="cyberpunk"],
+[data-theme="obsidian"] {
+  --ng-bg: #070b19;
+  --ng-bg-elevated: #0b1126;
+  --ng-surface: rgba(15, 22, 46, 0.92);
+  --ng-surface-2: rgba(23, 33, 66, 0.94);
+  --ng-surface-hover: rgba(33, 47, 90, 0.96);
+  --ng-glass: rgba(11, 17, 38, 0.82);
+  --ng-border: rgba(148, 163, 184, 0.16);
+  --ng-border-strong: rgba(139, 92, 246, 0.48);
+  --ng-text: #f1f5f9;
+  --ng-text-muted: #b8c7dc;
+  --ng-text-soft: #94a3b8;
+  --ng-accent: #7c3aed;
+  --ng-accent-hover: #6d28d9;
+  --ng-accent-gradient: linear-gradient(135deg, #9333ea 0%, #be185d 100%);
+  --ng-accent-glow: 0 4px 18px -4px rgba(219, 39, 119, 0.55);
+  --ng-accent-soft: rgba(124, 58, 237, 0.18);
+  --ng-accent-fg: #ffffff;
+  --ng-cyan: #22d3ee;
+  --ng-cyan-soft: rgba(34, 211, 238, 0.15);
+  --ng-danger: #fb7185;
+  --ng-danger-soft: rgba(244, 63, 94, 0.15);
+  --ng-warning: #fbbf24;
+  --ng-warning-soft: rgba(245, 158, 11, 0.15);
+  --ng-success: #34d399;
+  --ng-success-soft: rgba(16, 185, 129, 0.15);
+  --ng-ring: rgba(236, 72, 153, 0.55);
+  --ng-shadow-sm: 0 2px 10px -2px rgba(2, 6, 23, 0.45);
+  --ng-shadow-md: 0 12px 30px -10px rgba(2, 6, 23, 0.65);
+  --ng-shadow-lg: 0 24px 56px -16px rgba(2, 6, 23, 0.78);
+  --ng-code-bg: #080d1d;
+  --ng-orb-a: rgba(124, 58, 237, 0.24);
+  --ng-orb-b: rgba(219, 39, 119, 0.16);
+  --ng-orb-c: rgba(34, 211, 238, 0.12);
+  --ng-glow:
+    radial-gradient(60% 48% at 18% 0%, rgba(124, 58, 237, 0.22), transparent 70%),
+    radial-gradient(50% 42% at 86% 6%, rgba(219, 39, 119, 0.14), transparent 72%),
+    linear-gradient(180deg, #070b19 0%, #090e22 100%);
+  color-scheme: dark;
+}
+
+[data-theme="aurora"],
+[data-theme="emerald-galaxy"] {
+  --ng-bg: #041118;
+  --ng-bg-elevated: #081b24;
+  --ng-surface: rgba(11, 32, 43, 0.92);
+  --ng-surface-2: rgba(17, 46, 61, 0.94);
+  --ng-surface-hover: rgba(24, 63, 82, 0.96);
+  --ng-glass: rgba(8, 27, 36, 0.82);
+  --ng-border: rgba(45, 212, 191, 0.2);
+  --ng-border-strong: rgba(45, 212, 191, 0.48);
+  --ng-text: #ecfeff;
+  --ng-text-muted: #b2dbe6;
+  --ng-text-soft: #89bdcc;
+  --ng-accent: #0f766e;
+  --ng-accent-hover: #0d5e57;
+  --ng-accent-gradient: linear-gradient(135deg, #0f766e 0%, #6d28d9 100%);
+  --ng-accent-glow: 0 4px 18px -4px rgba(15, 118, 110, 0.55);
+  --ng-accent-soft: rgba(15, 118, 110, 0.24);
+  --ng-accent-fg: #ffffff;
+  --ng-cyan: #2dd4bf;
+  --ng-cyan-soft: rgba(45, 212, 191, 0.16);
+  --ng-danger: #fda4af;
+  --ng-danger-soft: rgba(251, 113, 133, 0.16);
+  --ng-warning: #fcd34d;
+  --ng-warning-soft: rgba(251, 191, 36, 0.16);
+  --ng-success: #34d399;
+  --ng-success-soft: rgba(52, 211, 153, 0.16);
+  --ng-ring: rgba(45, 212, 191, 0.55);
+  --ng-shadow-sm: 0 2px 10px -2px rgba(2, 16, 22, 0.5);
+  --ng-shadow-md: 0 12px 30px -10px rgba(2, 16, 22, 0.72);
+  --ng-shadow-lg: 0 24px 56px -16px rgba(2, 16, 22, 0.84);
+  --ng-code-bg: #05161f;
+  --ng-orb-a: rgba(16, 185, 129, 0.22);
+  --ng-orb-b: rgba(109, 40, 217, 0.18);
+  --ng-orb-c: rgba(45, 212, 191, 0.14);
+  --ng-glow:
+    radial-gradient(58% 48% at 20% 0%, rgba(16, 185, 129, 0.2), transparent 70%),
+    radial-gradient(48% 44% at 84% 8%, rgba(109, 40, 217, 0.16), transparent 72%),
+    linear-gradient(180deg, #041118 0%, #071e29 100%);
+  color-scheme: dark;
+}
+
+[data-theme="sunrise"],
+[data-theme="sunset"] {
+  --ng-bg: #fff8f3;
+  --ng-bg-elevated: #ffffff;
+  --ng-surface: rgba(255, 255, 255, 0.96);
+  --ng-surface-2: #fff0e5;
+  --ng-surface-hover: #ffe1cc;
+  --ng-glass: rgba(255, 251, 247, 0.88);
+  --ng-border: #fdba74;
+  --ng-border-strong: rgba(194, 65, 12, 0.48);
+  --ng-text: #2a140d;
+  --ng-text-muted: #5c3326;
+  --ng-text-soft: #6e4132;
+  --ng-accent: #c2410c;
+  --ng-accent-hover: #9a3412;
+  --ng-accent-gradient: linear-gradient(135deg, #c2410c 0%, #be185d 100%);
+  --ng-accent-glow: 0 4px 16px -4px rgba(194, 65, 12, 0.42);
+  --ng-accent-soft: rgba(194, 65, 12, 0.11);
+  --ng-accent-fg: #ffffff;
+  --ng-cyan: #9d174d;
+  --ng-cyan-soft: rgba(190, 24, 93, 0.1);
+  --ng-danger: #be123c;
+  --ng-danger-soft: rgba(190, 18, 60, 0.09);
+  --ng-warning: #92400e;
+  --ng-warning-soft: rgba(217, 119, 6, 0.12);
+  --ng-success: #047857;
+  --ng-success-soft: rgba(5, 150, 105, 0.1);
+  --ng-ring: rgba(194, 65, 12, 0.45);
+  --ng-shadow-sm: 0 2px 8px -2px rgba(42, 20, 13, 0.06);
+  --ng-shadow-md: 0 12px 28px -10px rgba(42, 20, 13, 0.11);
+  --ng-shadow-lg: 0 24px 48px -16px rgba(42, 20, 13, 0.16);
+  --ng-code-bg: #fff3eb;
+  --ng-orb-a: rgba(251, 146, 60, 0.22);
+  --ng-orb-b: rgba(244, 114, 182, 0.16);
+  --ng-orb-c: rgba(253, 186, 116, 0.18);
+  --ng-glow:
+    radial-gradient(56% 44% at 18% 0%, rgba(251, 146, 60, 0.18), transparent 72%),
+    radial-gradient(48% 44% at 86% 6%, rgba(244, 114, 182, 0.14), transparent 72%),
+    linear-gradient(180deg, #fffaf6 0%, #fff0e5 100%);
+  color-scheme: light;
+}
+
+[data-theme="light"],
+[data-theme="crystal"],
+[data-theme="pure-light"],
+[data-theme="arctic"],
+[data-theme="lavender-dream"],
+[data-theme="lavender-light"] {
+  --ng-bg: #f8fafc;
+  --ng-bg-elevated: #ffffff;
+  --ng-surface: rgba(255, 255, 255, 0.96);
+  --ng-surface-2: #f1f5f9;
+  --ng-surface-hover: #e2e8f0;
+  --ng-glass: rgba(255, 255, 255, 0.88);
+  --ng-border: #cbd5e1;
+  --ng-border-strong: rgba(37, 99, 235, 0.45);
+  --ng-text: #0f172a;
+  --ng-text-muted: #334155;
+  --ng-text-soft: #475569;
+  --ng-accent: #2563eb;
+  --ng-accent-hover: #1d4ed8;
+  --ng-accent-gradient: linear-gradient(135deg, #2563eb 0%, #0369a1 100%);
+  --ng-accent-glow: 0 4px 16px -4px rgba(37, 99, 235, 0.42);
+  --ng-accent-soft: rgba(37, 99, 235, 0.1);
+  --ng-accent-fg: #ffffff;
+  --ng-cyan: #0369a1;
+  --ng-cyan-soft: rgba(3, 105, 161, 0.1);
+  --ng-danger: #be123c;
+  --ng-danger-soft: rgba(190, 18, 60, 0.08);
+  --ng-warning: #92400e;
+  --ng-warning-soft: rgba(217, 119, 6, 0.11);
+  --ng-success: #047857;
+  --ng-success-soft: rgba(5, 150, 105, 0.1);
+  --ng-ring: rgba(37, 99, 235, 0.45);
+  --ng-shadow-sm: 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  --ng-shadow-md: 0 12px 28px -10px rgba(15, 23, 42, 0.11);
+  --ng-shadow-lg: 0 24px 48px -16px rgba(15, 23, 42, 0.16);
+  --ng-code-bg: #f1f5f9;
+  --ng-orb-a: rgba(37, 99, 235, 0.11);
+  --ng-orb-b: rgba(14, 165, 233, 0.11);
+  --ng-orb-c: rgba(99, 102, 241, 0.08);
+  --ng-glow:
+    radial-gradient(55% 45% at 15% 0%, rgba(37, 99, 235, 0.09), transparent 70%),
+    radial-gradient(45% 40% at 88% 4%, rgba(14, 165, 233, 0.09), transparent 72%),
+    linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+  color-scheme: light;
+}
+
+@layer base {
+  :root {
+    --ng-font-title: 1.5rem;
+    --ng-font-body: 0.9375rem;
+    --ng-font-label: 0.75rem;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--ng-glow);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: var(--ng-text);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+    word-spacing: 0.04em;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: 'Plus Jakarta Sans', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--ng-ring);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes ng-bg-drift {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-1%, 2%, 0) scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+.ng-app-bg {
+  position: relative;
+  background-color: var(--ng-bg);
+  background-image: var(--ng-glow);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.ng-app-bg::before {
+  content: '';
+  position: fixed;
+  inset: -12%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(36% 36% at 22% 24%, var(--ng-orb-a), transparent 72%),
+    radial-gradient(34% 34% at 82% 22%, var(--ng-orb-b), transparent 74%),
+    radial-gradient(38% 32% at 52% 86%, var(--ng-orb-c), transparent 76%);
+  animation: ng-bg-drift 32s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.ng-app-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ng-card {
+  background-color: var(--ng-surface);
+  border: 1px solid var(--ng-border);
+  box-shadow: var(--ng-shadow-sm);
+  border-radius: 1rem;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ng-glass-panel {
+  background-color: var(--ng-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--ng-border);
+  box-shadow: var(--ng-shadow-md);
+}
+
+.ng-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ng-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ng-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--ng-border);
+  border-radius: 9999px;
+}
+
+.ng-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--ng-border-strong);
+}
+
+/* ============================================================
+   NEXTGEN SIGNATURE AI LOGO & THINKING ANIMATIONS (GPU 60fps)
+   ============================================================ */
+
+@keyframes ng-orbit-spin {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+@keyframes ng-orbit-spin-rev {
+  from {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes ng-energy-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0) scale3d(0.96, 0.96, 1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1.06, 1.06, 1);
+  }
+}
+
+@keyframes ng-particle-float {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translate3d(0, 0, 0) scale3d(0.85, 0.85, 1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale3d(1.15, 1.15, 1);
+  }
+}
+
+@keyframes ng-orb-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(0.985, 0.985, 1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(0, -1px, 0) scale3d(1.02, 1.02, 1);
+    opacity: 1;
+  }
+}
+
+@keyframes ng-orb-think-pulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(0.96, 0.96, 1);
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale3d(1.045, 1.045, 1);
+  }
+}
+
+@keyframes ng-orb-core-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(0.94, 0.94, 1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale3d(1.08, 1.08, 1);
+    opacity: 1;
+  }
+}
+
+/* Pure GPU rotation without scale() so static blur layers stay cached on the compositor */
+@keyframes ng-plasma-spin-a {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+@keyframes ng-plasma-spin-b {
+  from {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+  to {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes ng-emblem-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale3d(0.96, 0.96, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes ng-stream-bar {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(1, 0.38, 1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    opacity: 1;
+  }
+}
+
+@keyframes ng-orb-preparing {
+  0% {
+    opacity: 0.35;
+    transform: translate3d(0, 4px, 0) scale3d(0.88, 0.88, 1);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale3d(1.03, 1.03, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes ng-orb-streaming {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(0.98, 0.98, 1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale3d(1.025, 1.025, 1);
+    opacity: 1;
+  }
+}
+
+@keyframes ng-orb-ring-pulse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale3d(0.95, 0.95, 1);
+    opacity: 0.32;
+  }
+  50% {
+    transform: translate3d(0, 0, 0) scale3d(1.12, 1.12, 1);
+    opacity: 0.68;
+  }
+}
+
+@keyframes ng-msg-enter-user {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale3d(0.985, 0.985, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes ng-msg-enter-assistant {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ng-thread-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ng-stream-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ng-popover-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale3d(0.975, 0.975, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes ng-chip-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scale3d(0.95, 0.95, 1);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes ng-activity-dot {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate3d(0, 0, 0) scale3d(0.85, 0.85, 1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1.2, 1.2, 1);
+  }
+}
+
+.ng-orb-shell {
+  contain: layout style paint;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.ng-orb-idle {
+  animation: ng-orb-breathe 11s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.ng-orb-preparing {
+  animation: ng-orb-preparing 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.ng-orb-thinking {
+  animation: ng-orb-think-pulse 3.1s ease-in-out infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-orb-streaming {
+  animation: ng-orb-streaming 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.ng-orb-ring-pulse {
+  animation: ng-orb-ring-pulse 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.ng-orb-core-pulse {
+  animation: ng-orb-core-glow 3.1s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.ng-plasma-layer-a {
+  animation: ng-plasma-spin-a 4.7s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-plasma-layer-a-gentle {
+  animation: ng-plasma-spin-a 9.5s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-plasma-layer-b {
+  animation: ng-plasma-spin-b 7.3s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-plasma-layer-b-gentle {
+  animation: ng-plasma-spin-b 13.5s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-emblem-enter {
+  animation: ng-emblem-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.ng-stream-bar {
+  animation: ng-stream-bar 1.1s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes ng-thinking-dot-bounce {
+  0%,
+  80%,
+  100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale3d(0.85, 0.85, 1);
+  }
+  40% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale3d(1.15, 1.15, 1);
+  }
+}
+
+@keyframes ng-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.ng-thinking-dot {
+  animation: ng-thinking-dot-bounce 1.2s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.ng-stream-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background-color: var(--ng-cyan);
+  border-radius: 1px;
+  animation: ng-cursor-blink 0.9s steps(2, start) infinite;
+}
+
+.ng-stop-ring {
+  animation: ng-orbit-spin 1.1s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-press {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+
+.ng-press:active:not(:disabled) {
+  transform: scale3d(0.96, 0.96, 1);
+}
+
+.ng-msg-enter-user {
+  animation: ng-msg-enter-user 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.ng-msg-enter-assistant {
+  animation: ng-msg-enter-assistant 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.ng-thread-enter {
+  animation: ng-thread-enter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ng-stream-reveal {
+  animation: ng-stream-reveal 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ng-popover-enter {
+  animation: ng-popover-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+.ng-chip-enter {
+  animation: ng-chip-enter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.ng-activity-dot {
+  animation: ng-activity-dot 1.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ng-composer-shell {
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease;
+}
+
+.ng-composer-shell:focus-within {
+  box-shadow: 0 0 0 1px var(--ng-border-strong), 0 8px 26px -12px rgba(236, 72, 153, 0.35);
+}
+
+.ng-composer-typing:focus-within {
+  box-shadow: 0 0 0 1px var(--ng-border-strong), 0 10px 30px -10px rgba(236, 72, 153, 0.42);
+}
+
+.ng-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ng-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.ng-accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ng-orbit-cw {
+  animation: ng-orbit-spin 4.2s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-orbit-ccw {
+  animation: ng-orbit-spin-rev 6.5s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-orbit-cw-fast {
+  animation: ng-orbit-spin 2.1s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.ng-energy-glow {
+  animation: ng-energy-pulse 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.ng-particle-spark {
+  animation: ng-particle-float 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ng-app-bg::before,
+  .ng-orb-idle,
+  .ng-orb-preparing,
+  .ng-orb-thinking,
+  .ng-orb-streaming,
+  .ng-orb-ring-pulse,
+  .ng-orb-core-pulse,
+  .ng-plasma-layer-a,
+  .ng-plasma-layer-a-gentle,
+  .ng-plasma-layer-b,
+  .ng-plasma-layer-b-gentle,
+  .ng-emblem-enter,
+  .ng-stream-bar,
+  .ng-thinking-dot,
+  .ng-stream-cursor,
+  .ng-stop-ring,
+  .ng-msg-enter-user,
+  .ng-msg-enter-assistant,
+  .ng-thread-enter,
+  .ng-stream-reveal,
+  .ng-popover-enter,
+  .ng-chip-enter,
+  .ng-activity-dot,
+  .ng-orbit-cw,
+  .ng-orbit-ccw,
+  .ng-orbit-cw-fast,
+  .ng-energy-glow,
+  .ng-particle-spark,
+  .animate-pulse {
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .ng-app-bg,
+  .ng-card,
+  .ng-press,
+  .ng-composer-shell,
+  .ng-accordion {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Safe markdown prose styling inside chat messages (65-75ch readable width) */
+.ng-prose {
+  font-size: var(--ng-font-body, 0.9375rem);
+  line-height: 1.65;
+  max-width: 70ch;
+  overflow-wrap: anywhere;
+}
+
+.ng-prose p {
+  margin: 0.5rem 0;
+}
+
+.ng-prose p:first-child {
+  margin-top: 0;
+}
+
+.ng-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.ng-prose ul,
+.ng-prose ol {
+  margin: 0.5rem 0;
+  padding-left: 1.35rem;
+}
+
+.ng-prose ul {
+  list-style-type: disc;
+}
+
+.ng-prose ol {
+  list-style-type: decimal;
+}
+
+.ng-prose li {
+  margin: 0.25rem 0;
+}
+
+.ng-prose h1,
+.ng-prose h2,
+.ng-prose h3 {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 700;
+  margin: 0.95rem 0 0.4rem;
+}
+
+.ng-prose h1 {
+  font-size: 1.25rem;
+}
+
+.ng-prose h2 {
+  font-size: 1.1rem;
+}
+
+.ng-prose h3 {
+  font-size: 1rem;
+}
+
+.ng-prose blockquote {
+  border: 1px solid var(--ng-border);
+  background-color: var(--ng-surface-2);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  margin: 0.75rem 0;
+  color: var(--ng-text-muted);
+}
+
+.ng-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.ng-prose th,
+.ng-prose td {
+  border: 1px solid var(--ng-border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.ng-prose th {
+  background-color: var(--ng-surface-2);
+  font-weight: 600;
+}
+
+.ng-prose :not(pre) > code {
+  background-color: var(--ng-surface-2);
+  border: 1px solid var(--ng-border);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.35rem;
+  font-size: 0.84em;
+}
