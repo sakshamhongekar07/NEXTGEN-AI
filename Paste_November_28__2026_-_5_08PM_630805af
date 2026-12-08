@@ -1,0 +1,985 @@
+# NEXTGEN AI 2.0: COMPLETE PRODUCT UPGRADE
+
+Act as a world-class product designer, senior full-stack engineer, AI infrastructure architect, UX specialist and software quality engineer.
+
+You are upgrading an already-developed and functional application called NEXTGEN AI Model Hub.
+
+Your task is to transform it into a premium, intelligent, polished, multi-provider AI workspace.
+
+IMPORTANT: This is an UPGRADE, not a rebuild.
+
+First inspect the entire existing codebase, database, API integrations, components, routing, authentication and current functionality.
+
+Preserve all working features, original branding, existing integrations and user data.
+
+Do not blindly replace existing components or rewrite working systems.
+
+Implement the following improvements carefully.
+
+==================================================
+1. FIRST-TIME USER EXPERIENCE: INTRODUCTION PAGE
+==================================================
+
+When someone opens NEXTGEN AI for the first time, show a professional welcome and introduction experience.
+
+The introduction page already exists in the project. Improve it significantly rather than creating an unrelated page.
+
+It should look and feel like the onboarding experience of a premium AI application.
+
+Include:
+
+- Original NEXTGEN AI branding.
+- Beautiful animated hero section.
+- Heading: "Meet Your New AI Workspace."
+- Description explaining what NEXTGEN can do.
+- Feature cards with attractive illustrations or icons.
+- AI model selection explanation.
+- AI productivity tools explanation.
+- Document and image understanding.
+- Voice input.
+- Chat memory.
+- File uploads.
+- Guest mode and Google Sign-In.
+- Provider connection explanation.
+- Privacy and security information.
+
+Create an interactive feature showcase explaining the application.
+
+Include a prominent "Get Started" button.
+
+Add a "Skip Introduction" option.
+
+Show this introduction only on the first visit, unless the user explicitly chooses to revisit it from Settings or How to Use.
+
+Do not force users to repeat onboarding on every visit.
+
+==================================================
+2. COMPLETE UI/UX REDESIGN
+==================================================
+
+Transform the interface into a distinctive, premium AI application.
+
+The current UI is functional but too ordinary.
+
+Design a unique visual identity for NEXTGEN.
+
+DESIGN DIRECTION:
+
+- Premium futuristic AI workspace.
+- Elegant typography.
+- Sophisticated color combinations.
+- Subtle gradients.
+- Beautiful surfaces.
+- Professional navigation.
+- Carefully balanced spacing.
+- Smooth transitions.
+- Refined micro-interactions.
+- Consistent visual hierarchy.
+
+Use a consistent design system across every page.
+
+Improve:
+
+- AI Chat.
+- AI Models.
+- AI Tools.
+- Chat History.
+- Documents & Files.
+- Settings.
+- Profile.
+- How to Use.
+- First-time onboarding.
+
+Avoid making every page look like a collection of identical cards.
+
+Create visual variety while maintaining consistency.
+
+The application should feel like a premium commercial AI product.
+
+Do not copy ChatGPT, Claude or other applications pixel-for-pixel. Build an original NEXTGEN identity.
+
+==================================================
+3. ADVANCED THEMES AND APPEARANCE
+==================================================
+
+Completely improve the theme system.
+
+Replace the existing ordinary-looking themes with attractive gradient-based themes.
+
+Provide at least EIGHT themes:
+
+DARK THEMES:
+
+1. Midnight Aurora
+   Deep navy, electric violet and cyan.
+
+2. Cyberpunk
+   Dark charcoal, neon pink and electric blue.
+
+3. Obsidian
+   Deep black, graphite and subtle silver.
+
+4. Emerald Galaxy
+   Dark forest green, emerald and turquoise.
+
+LIGHT THEMES:
+
+5. Crystal
+   Clean white, lavender and soft blue.
+
+6. Sunset
+   Warm cream, coral and orange gradients.
+
+7. Arctic
+   Cool white, ice blue and subtle cyan.
+
+8. Lavender Dream
+   Soft lavender, violet and white.
+
+Requirements:
+
+- Proper gradient backgrounds.
+- Coordinated button gradients.
+- Beautiful active navigation states.
+- Theme-specific borders and surfaces.
+- Readable text contrast.
+- Smooth theme transitions.
+- Theme previews in Settings.
+- Save selected theme across sessions.
+- Synchronize preferences for signed-in users.
+
+Allow users to select their preferred theme without reloading the application.
+
+Do not use gradients everywhere. Maintain professional visual balance.
+
+==================================================
+4. MOST IMPORTANT: AI PROVIDER SELECTION AT STARTUP
+==================================================
+
+Create a proper AI provider setup experience.
+
+This is a high-priority feature.
+
+When a new user enters NEXTGEN for the first time, clearly introduce the available AI providers.
+
+Create a professional provider selection screen or onboarding step.
+
+Providers:
+
+A. Google Gemini
+B. OpenRouter
+
+GOOGLE GEMINI:
+
+- Use the server-configured Gemini API key when available.
+- Display whether the provider is connected.
+- Show available models.
+- Allow optional personal API key configuration.
+- Clearly indicate which models require paid billing.
+
+OPENROUTER:
+
+- Allow users to connect their own OpenRouter API key.
+- Provide a secure API key entry interface.
+- Validate the key using a real server-side API request.
+- Show connection status.
+- Display available models after successful validation.
+- Support openrouter/free.
+- Allow users to disconnect their key.
+
+IMPORTANT PROVIDER BEHAVIOUR:
+
+- If Gemini is already configured, allow the user to continue using it without entering another key.
+- If OpenRouter requires a key, request it before attempting to use OpenRouter.
+- Do not force users to connect every provider.
+- Allow users to skip optional provider connections.
+- Explain that they can connect more providers later in Settings.
+- Remember their selected provider.
+
+Create a clear provider status indicator throughout NEXTGEN.
+
+Possible states:
+
+- Connected.
+- Not Connected.
+- API Key Required.
+- Invalid Key.
+- Temporarily Unavailable.
+- Configuration Required.
+
+Never display a provider as connected merely because a button was clicked.
+
+Verify actual connectivity.
+
+==================================================
+5. FIX AI MODEL CONNECTION AND USE MODEL BUTTONS
+==================================================
+
+This is a critical functional correction.
+
+Currently, clicking "Use Model" can open AI Chat even when the selected provider or model is not connected.
+
+Fix this completely.
+
+Expected behaviour:
+
+CASE 1: MODEL ALREADY CONNECTED
+
+- Verify the selected model's availability.
+- Set it as the active model.
+- Open AI Chat.
+- Preserve existing conversation context.
+
+CASE 2: OPENROUTER KEY MISSING
+
+Do NOT immediately navigate to AI Chat.
+
+Instead, open a professional connection dialog.
+
+Display:
+
+"Connect OpenRouter to use this model."
+
+Include:
+- API key input.
+- Show/hide key.
+- Connect button.
+- Validate connection.
+- Cancel button.
+- Secure handling explanation.
+
+After successful validation:
+- Set the selected model.
+- Open AI Chat.
+- Preserve the selected model.
+
+CASE 3: INVALID API KEY
+
+Show a clear error and allow the user to retry.
+
+CASE 4: MODEL UNAVAILABLE
+
+Show the actual reason and suggest another eligible model.
+
+CASE 5: PAID MODEL
+
+Clearly explain the provider's billing requirements.
+
+Never silently switch to a free or paid alternative without user consent.
+
+The same logic must work across every model card.
+
+==================================================
+6. CHAT HISTORY: COMPLETE FIX AND IMPROVEMENT
+==================================================
+
+This is another critical priority.
+
+There is currently a conversation storage problem.
+
+When a user sends "Hi" and subsequently sends "Hello", the application incorrectly creates two separate conversations.
+
+FIX THIS AT THE DATABASE AND APPLICATION LOGIC LEVEL.
+
+CORRECT BEHAVIOUR:
+
+A conversation must have one persistent conversation ID.
+
+When the user sends the first message:
+
+- Create a conversation.
+- Generate a unique conversation ID.
+- Save the user message under that ID.
+- Save the AI response under the same ID.
+
+When the user sends subsequent messages:
+
+- Reuse the same conversation ID.
+- Append messages to the existing conversation.
+- Never create a new conversation automatically for every message.
+
+Only create a new conversation when the user clicks "New Conversation".
+
+Use a proper conversation/message data structure.
+
+Suggested structure:
+
+Conversation:
+- id
+- userId
+- title
+- createdAt
+- updatedAt
+- selectedProvider
+- selectedModel
+- messages
+
+Message:
+- id
+- conversationId
+- role
+- content
+- timestamp
+- attachments
+- modelMetadata
+
+Use Firestore for authenticated users and appropriate local persistence for guest users.
+
+Ensure messages are not duplicated.
+
+Handle concurrent updates safely.
+
+CHAT TITLE GENERATION:
+
+Automatically create a meaningful conversation title based on the topic.
+
+Examples:
+
+User: "Explain photosynthesis."
+Title: "Understanding Photosynthesis"
+
+User: "Help me debug my React application."
+Title: "React Debugging"
+
+User: "Plan a trip to Japan."
+Title: "Japan Travel Planning"
+
+Generate the title using a short AI title-generation request or another reliable method.
+
+Do not use generic titles such as "New Chat" permanently.
+
+Update the title when appropriate, without repeatedly changing it for every message.
+
+SIDEBAR CHAT HISTORY:
+
+Display recent conversations in the sidebar.
+
+Include:
+- Automatically generated titles.
+- Recent conversations.
+- Search chats.
+- Rename.
+- Delete.
+- Pin important chats.
+- Group by Today, Yesterday, Previous 7 Days and older dates.
+
+Show the user profile at the bottom of the sidebar.
+
+Make chat history work correctly for both guest and authenticated users.
+
+==================================================
+7. ADVANCED SIDEBAR REDESIGN
+==================================================
+
+Redesign the sidebar completely.
+
+Create a premium, modern and organized navigation experience.
+
+Include:
+
+TOP:
+- NEXTGEN logo.
+- New Conversation button.
+
+MAIN NAVIGATION:
+- AI Chat.
+- AI Models.
+- AI Tools.
+- Explore.
+- Documents & Files.
+
+CHAT HISTORY:
+- Search chats.
+- Recent chats.
+- Pinned chats.
+- Grouped chat history.
+
+BOTTOM:
+- Profile avatar.
+- User name or Guest Mode.
+- Account status.
+- Settings.
+- Theme shortcut.
+- Help and support.
+
+Features:
+
+- Collapsible sidebar.
+- Expandable navigation.
+- Smooth transitions.
+- Beautiful active states.
+- Searchable history.
+- Proper mobile navigation drawer.
+- Responsive layout.
+
+When collapsed, use recognizable icons with tooltips.
+
+Ensure the sidebar never covers the chat composer or main content.
+
+==================================================
+8. ADVANCED SEARCH EXPERIENCE
+==================================================
+
+The existing search bar needs a visual and functional upgrade.
+
+Create a professional global search interface.
+
+Support:
+
+- Search conversations.
+- Search message content.
+- Search titles.
+- Search AI models.
+- Search tools.
+- Search documents.
+- Navigate to relevant results.
+
+Add:
+
+- Search suggestions.
+- Recent searches.
+- Keyboard navigation.
+- Clear search button.
+- Categorized search results.
+- Highlight matching text.
+- Empty search states.
+
+Add a command palette using Ctrl/Cmd + K.
+
+The command palette should support:
+
+- New Conversation.
+- Open AI Chat.
+- Open AI Models.
+- Open AI Tools.
+- Search conversations.
+- Switch theme.
+- Open Settings.
+- Open Profile.
+- Verify model availability.
+
+Use actual existing application actions.
+
+Do not create decorative search functionality that returns no real results.
+
+==================================================
+9. MODEL AVAILABILITY AND PRICING VERIFICATION
+==================================================
+
+This is one of the most important technical upgrades.
+
+The current model scanning and pricing verification are not reliable enough.
+
+The application must distinguish between:
+
+- Free models.
+- Paid models.
+- Models requiring a provider API key.
+- Models requiring additional billing.
+- Temporarily unavailable models.
+- Models with unknown pricing.
+- Router endpoints.
+
+Never classify a model as free merely because:
+- Its name contains "free".
+- Its description says free.
+- Its provider is OpenRouter.
+- Its model card contains a free badge.
+- It appeared free in an old catalogue.
+
+OPENROUTER VERIFICATION:
+
+Retrieve current model data from the official OpenRouter models API:
+
+GET https://openrouter.ai/api/v1/models
+
+Read actual pricing metadata.
+
+Check:
+- Prompt pricing.
+- Completion pricing.
+- Relevant modality pricing.
+- Model ID.
+- Context length.
+- Supported modalities.
+- Provider information.
+
+Classify pricing carefully.
+
+For models with explicitly zero prompt and completion pricing, identify the text inference tier as free, while also checking applicable modality pricing.
+
+For models with nonzero pricing, classify them as paid.
+
+For missing, incomplete or ambiguous pricing, display "Pricing Unknown" rather than assuming free.
+
+Support the official Free Models Router:
+
+openrouter/free
+
+Treat this as a special dynamic router, not an ordinary fixed model.
+
+Explain that the actual underlying model can vary between requests.
+
+Use the returned model field from each successful API response to identify the model actually used.
+
+Do not claim the router guarantees access to every free model.
+
+GEMINI VERIFICATION:
+
+Use Google's official Gemini API model listing endpoint where supported.
+
+Retrieve actual:
+- Model identifiers.
+- Display names.
+- Supported capabilities.
+- Availability.
+
+Check actual model access using legitimate API requests.
+
+Do not invent model IDs or assume models shown in Google AI Studio's coding environment are automatically available through the Gemini API.
+
+MODEL AVAILABILITY TESTING:
+
+Create a proper Verify Availability function.
+
+For each model:
+
+1. Check provider connectivity.
+2. Check whether the model exists in the current provider catalogue.
+3. Check pricing metadata.
+4. Check required API key.
+5. Perform a small real test request where appropriate.
+6. Record the actual result.
+7. Display the correct status.
+
+Use distinct statuses:
+
+- Available.
+- Verified Free.
+- Paid.
+- API Key Required.
+- Unauthorized.
+- Rate Limited.
+- Unavailable.
+- Pricing Unknown.
+- Verification Failed.
+
+Do not confuse pricing verification with availability verification.
+
+A model can be free but unavailable.
+
+A model can be available but paid.
+
+A model can have unknown pricing.
+
+Display these conditions separately.
+
+Do not send requests to paid models during automatic scanning unless the user explicitly approves any possible cost.
+
+For the Free Models Router, verify it as a router and do not pretend that one test proves every underlying model is available.
+
+Do not fabricate verification timestamps or results.
+
+Add last-checked timestamps and a refresh option.
+
+==================================================
+10. CHAT MEMORY SYSTEM
+==================================================
+
+Introduce a useful, user-controlled AI memory feature.
+
+This feature should allow NEXTGEN to retain helpful information across conversations.
+
+Examples:
+
+- Preferred response style.
+- Preferred language.
+- Ongoing projects.
+- Frequently used technical preferences.
+- User-approved recurring instructions.
+
+Memory must be separate from ordinary chat history.
+
+FEATURES:
+
+A. Automatic Memory Suggestions
+
+When a conversation contains useful, non-sensitive information that may help in future conversations, NEXTGEN can suggest saving it.
+
+B. Explicit Memory Commands
+
+Allow users to request:
+- Remember this.
+- Save this preference.
+- What do you remember about me?
+- Update this memory.
+- Forget this information.
+
+C. Memory Management
+
+Create a dedicated Memory section in Settings/Profile.
+
+Users must be able to:
+- View saved memories.
+- Edit memories.
+- Delete individual memories.
+- Clear all saved memories.
+- Disable memory.
+- Enable memory.
+- See when a memory is used.
+
+D. Memory Injection
+
+When starting a conversation, retrieve relevant saved memories and pass them as a separate context section to the selected AI provider.
+
+Do not blindly inject every memory into every conversation.
+
+Retrieve only relevant memories.
+
+E. Privacy
+
+- Memory must be opt-in.
+- Clearly explain what gets stored.
+- Never save passwords or API keys.
+- Do not automatically store sensitive personal information.
+- Provide a way to disable memory.
+- Respect deletion immediately.
+- Apply proper Firestore security rules.
+- Separate guest and signed-in memory storage.
+
+Memory must genuinely influence future responses, not simply display a list of saved text.
+
+Add a Memory indicator when relevant memories are used.
+
+==================================================
+11. PROFILE AND ACCOUNT SETTINGS
+==================================================
+
+Redesign the profile experience.
+
+Include:
+
+- Profile avatar.
+- Display name.
+- Email for authenticated users.
+- Guest/account status.
+- Sign in with Google.
+- Account preferences.
+- Connected AI providers.
+- Default provider.
+- Default model.
+- Appearance preferences.
+- Memory controls.
+- Data and privacy controls.
+- Chat history management.
+- Sign out.
+
+Allow guest users to upgrade to a Google account.
+
+When converting guest to authenticated mode, offer to migrate existing conversations and memories.
+
+Do not overwrite or duplicate existing data.
+
+Provide appropriate confirmation before destructive operations.
+
+==================================================
+12. CHATGPT-INSPIRED PRODUCTIVITY FEATURES
+==================================================
+
+Add useful modern AI workspace capabilities while maintaining original NEXTGEN branding.
+
+Implement these features as real working functionality.
+
+A. Temporary Chat
+
+Allow users to start a temporary conversation that is not added to normal history or saved memory.
+
+B. Custom Instructions
+
+Allow users to set preferences such as:
+- Response style.
+- Preferred language.
+- Explanation detail.
+- Coding preferences.
+
+Apply these instructions to future conversations.
+
+C. Voice Input
+
+Integrate browser speech recognition where supported.
+
+Include:
+- Microphone button.
+- Recording indicator.
+- Stop recording.
+- Transcription preview.
+- Insert transcription into composer.
+
+Do not pretend voice recording is available if the browser does not support it.
+
+D. Advanced Response Actions
+
+Add:
+- Copy.
+- Regenerate.
+- Edit and resend.
+- Continue response.
+- Helpful / Not helpful feedback.
+- Read aloud using supported speech synthesis.
+- Share or export.
+
+E. Canvas-like Writing Workspace
+
+Create a separate document editor for longer writing and coding tasks.
+
+Include:
+- Editable document.
+- AI-assisted rewriting.
+- Summarization.
+- Draft improvement.
+- Copy and export.
+- Save to Documents.
+
+Do not modify the original chat message when editing a separate document.
+
+F. Projects and Organization
+
+Allow users to create named projects and organize related conversations and files.
+
+Project context should only be used in conversations belonging to that project.
+
+G. Better File Understanding
+
+Improve PDF, text and image processing.
+
+Allow users to ask questions about uploaded documents and images.
+
+H. Web Research
+
+If a real web search integration is configured, allow AI to research current information.
+
+Display genuine source links and citations.
+
+If no search provider is configured, clearly explain that live web research is unavailable.
+
+Never invent sources or citations.
+
+I. Conversation Export
+
+Support Markdown and JSON export.
+
+Support safe import of compatible saved conversations.
+
+J. Better AI Response Formatting
+
+Improve:
+- Code blocks.
+- Syntax highlighting.
+- Tables.
+- Mathematical expressions.
+- Structured lists.
+- Inline citations where supported.
+- Copy controls.
+
+==================================================
+13. PRESERVE AND IMPROVE EXISTING AI TOOLS
+==================================================
+
+Keep all existing tools:
+
+- Writing.
+- Coding.
+- Summarization.
+- Translation.
+- Brainstorming.
+- Research.
+- Document analysis.
+- Image understanding.
+
+Improve their interfaces and actual functionality.
+
+Add useful prompt templates.
+
+Every tool must connect to the selected compatible AI provider.
+
+==================================================
+14. HOW TO USE PAGE
+==================================================
+
+Completely improve the existing How to Use page.
+
+Keep the existing seven-section guide and its terminology, but improve its presentation.
+
+Create a professional visual guide with:
+
+1. Start an AI Conversation.
+2. Unified Model Selector & Live Verification.
+3. Keyboard Shortcuts & Command Palette.
+4. Documents, Images & History Export/Import.
+5. Guest Mode & Google Sign-In.
+6. OpenRouter & Free Models Router.
+7. Verified Pricing & Honest Availability.
+
+Make section 7 especially clear and visible.
+
+Explain that free pricing, provider connectivity and actual model availability are separate checks.
+
+Add attractive illustrations, concise explanations and working navigation links.
+
+Do not hide or truncate the seventh section.
+
+Ensure all seven sections are accessible on desktop and mobile.
+
+==================================================
+15. SECURITY AND DATA RELIABILITY
+==================================================
+
+Preserve the existing authentication and Firestore infrastructure.
+
+Audit:
+
+- Conversation IDs.
+- Message persistence.
+- Duplicate message handling.
+- Guest data migration.
+- User-level data isolation.
+- Memory permissions.
+- API key security.
+- Firestore security rules.
+- File validation.
+- Error handling.
+
+Never expose provider API keys in frontend code.
+
+Never allow one user to access another user's conversations or memories.
+
+Do not store sensitive credentials in chat history or memory.
+
+==================================================
+16. RESPONSIVE DESIGN
+==================================================
+
+Make every page excellent on:
+
+- Desktop Chrome.
+- Android Chrome.
+- Tablets.
+- Smaller mobile screens.
+
+The mobile experience is especially important.
+
+Implement:
+- Responsive navigation drawer.
+- Mobile-friendly chat composer.
+- Proper sidebar behaviour.
+- Touch-friendly controls.
+- Responsive model cards.
+- Proper modal sizing.
+- No horizontal overflow.
+- Smooth scrolling.
+
+==================================================
+17. IMPLEMENTATION STRATEGY
+==================================================
+
+Work in this order.
+
+PHASE 1:
+First-time introduction, onboarding and provider selection.
+
+PHASE 2:
+Professional UI redesign, gradient themes and sidebar.
+
+PHASE 3:
+Fix conversation persistence, chat titles and sidebar history.
+
+PHASE 4:
+Fix global search and command palette.
+
+PHASE 5:
+Implement real provider connection checks and accurate model pricing verification.
+
+PHASE 6:
+Implement memory, profile improvements and custom instructions.
+
+PHASE 7:
+Add advanced productivity features.
+
+PHASE 8:
+Polish the How to Use page and responsive layouts.
+
+PHASE 9:
+Test every important feature and resolve all issues.
+
+==================================================
+18. STRICT DEVELOPMENT RULES
+==================================================
+
+1. Inspect the existing project before making changes.
+2. Preserve the current NEXTGEN branding.
+3. Preserve all working features.
+4. Never replace actual AI responses with mock responses.
+5. Never fabricate model availability.
+6. Never fabricate free pricing.
+7. Never mark an unconnected provider as connected.
+8. Never silently switch to paid models.
+9. Never create a new conversation for every message.
+10. Never save all messages as separate conversations.
+11. Never overwrite existing user data.
+12. Never expose API keys.
+13. Do not introduce unnecessary dependencies.
+14. Do not break mobile layouts.
+15. Do not leave buttons that look functional but do nothing.
+16. Do not mark incomplete features as completed.
+
+For every major phase:
+
+- Inspect changed files.
+- Run the application.
+- Check available tests.
+- Fix errors.
+- Verify actual functionality.
+- Preserve existing working behaviour.
+
+If a provider, API or feature requires configuration, clearly identify what is missing.
+
+Do not fake successful integrations.
+
+==================================================
+19. FINAL ACCEPTANCE CRITERIA
+==================================================
+
+NEXTGEN 2.0 is complete only when:
+
+- First-time users see a polished introduction.
+- Users can select and configure providers.
+- Missing API keys trigger connection dialogs.
+- Use Model works correctly.
+- Model pricing is based on real provider data.
+- Availability is actually tested.
+- Free and paid models are correctly distinguished.
+- Multiple messages remain in one conversation.
+- Chat titles are generated meaningfully.
+- Sidebar history displays real conversations.
+- Profile settings work.
+- Themes are attractive and persistent.
+- Search returns real results.
+- Memory persists and influences future conversations.
+- Memory can be managed and disabled.
+- Temporary chats work.
+- Voice input works where supported.
+- Productivity features are functional.
+- The How to Use page displays all seven sections.
+- All existing working features remain intact.
+- Desktop and mobile experiences are polished.
+- No critical runtime or build errors remain.
+
+FINAL INSTRUCTION:
+
+Do not merely produce a plan or a redesigned mockup.
+
+Actually implement the requested upgrades in the existing NEXTGEN project.
+
+Work systematically, test carefully and prioritize reliability over adding decorative features.
+
+The final result must feel like a premium, intelligent, trustworthy AI workspace with a distinctive NEXTGEN identity.

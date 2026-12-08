@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ngBg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B1E" />
+      <stop offset="50%" stop-color="#11163A" />
+      <stop offset="100%" stop-color="#061A2C" />
+    </linearGradient>
+    <linearGradient id="ngPrism" x1="112" y1="96" x2="400" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" />
+      <stop offset="50%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+    <radialGradient id="ngAura" cx="50%" cy="48%" r="44%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.32" />
+      <stop offset="55%" stop-color="#7C3AED" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#070B1E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#ngBg)" />
+  <circle cx="256" cy="256" r="224" fill="url(#ngAura)" />
+  <circle cx="256" cy="256" r="188" stroke="url(#ngPrism)" stroke-width="6" stroke-opacity="0.35" stroke-dasharray="18 14" />
+  <path d="M256 88L406 368H106L256 88Z" fill="#0B112B" stroke="url(#ngPrism)" stroke-width="24" stroke-linejoin="round" />
+  <path d="M256 168L334 320H178L256 168Z" stroke="#22D3EE" stroke-width="14" stroke-linejoin="round" stroke-opacity="0.92" />
+  <circle cx="256" cy="264" r="26" fill="#22D3EE" />
+</svg>
